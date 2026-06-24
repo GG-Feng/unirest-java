@@ -73,7 +73,7 @@ public class EqualsBodyMatcher implements BodyMatcher {
      */
     @Override
     public MatchStatus matches(List<String> body) throws AssertionError {
-        return new MatchStatus(body.size() == 1 && Objects.equals(expected, body.get(0)), expected);
+        return new MatchStatus(body.size() == 1 && Objects.equals(expected, body.getFirst()), expected);
     }
 
 }

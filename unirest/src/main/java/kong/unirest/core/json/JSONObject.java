@@ -143,11 +143,11 @@ public class JSONObject extends JSONElement {
         if(isPrimitive(obj)){
             return obj;
         }
-        if(obj instanceof Map){
-            return new JSONObject((Map)obj);
+        if(obj instanceof Map map){
+            return new JSONObject(map);
         }
-        if(obj instanceof Collection){
-            return new JSONArray((Collection)obj);
+        if(obj instanceof Collection collection){
+            return new JSONArray(collection);
         }
         if(obj.getClass().isArray()){
             return wrapArray(obj);
@@ -223,8 +223,8 @@ public class JSONObject extends JSONElement {
      * @return a String[] of the objects keys
      */
     public static String[] getNames(Object o) {
-        if(o instanceof JSONObject){
-            return getNames((JSONObject)o);
+        if(o instanceof JSONObject object){
+            return getNames(object);
         }
         return new String[]{};
     }
@@ -791,9 +791,9 @@ public class JSONObject extends JSONElement {
             return this;
         }
         Object existing = get(key);
-        if (existing instanceof JSONArray) {
-            ((JSONArray) existing).put(additionalValue);
-            put(key, (JSONArray) existing);
+        if (existing instanceof JSONArray array) {
+            array.put(additionalValue);
+            put(key, array);
         } else {
             JSONArray a = new JSONArray();
             a.put(existing);
@@ -838,10 +838,10 @@ public class JSONObject extends JSONElement {
             Object n = get(key);
             if (!(n instanceof Number)) {
                 throw new JSONException("");
-            } else if (n instanceof Integer) {
-                put(key, ((Integer) n) + 1);
-            } else if (n instanceof Double) {
-                put(key, ((Double) n) + 1);
+            } else if (n instanceof Integer integer) {
+                put(key, integer + 1);
+            } else if (n instanceof Double double1) {
+                put(key, double1 + 1);
             }
         }
         return this;
@@ -872,18 +872,18 @@ public class JSONObject extends JSONElement {
     public JSONObject put(String key, Object value) throws JSONException {
         if(value == null){
             put(key, (String) value);
-        } else if (value instanceof Number){
-            put(key, (Number) value);
-        } else if (value instanceof Boolean){
-            put(key, (boolean) value);
-        } else if (value instanceof JSONArray) {
-            put(key, (JSONArray) value);
-        } else if (value instanceof JSONObject) {
-            put(key, (JSONObject) value);
-        } else if (value instanceof Map){
-            put(key, (Map) value);
-        } else if (value instanceof Collection) {
-            put(key, (Collection) value);
+        } else if (value instanceof Number number){
+            put(key, number);
+        } else if (value instanceof Boolean boolean1){
+            put(key, boolean1);
+        } else if (value instanceof JSONArray array) {
+            put(key, array);
+        } else if (value instanceof JSONObject object) {
+            put(key, object);
+        } else if (value instanceof Map map){
+            put(key, map);
+        } else if (value instanceof Collection collection) {
+            put(key, collection);
         } else if (value.getClass().isArray()){
             put(key, wrapArray(value));
         } else {

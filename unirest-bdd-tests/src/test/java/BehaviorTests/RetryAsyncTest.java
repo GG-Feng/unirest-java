@@ -31,7 +31,6 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
 import java.util.List;
@@ -122,7 +121,7 @@ public class RetryAsyncTest extends BddTest {
 
     @Test
     void willRetryAfterSeconds_AsFile() {
-        var path = Paths.get("results.json");
+        var path = Path.of("results.json");
         clearFile(path);
 
         MockServer.setStringResponse("Hi Mom");

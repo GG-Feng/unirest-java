@@ -76,7 +76,7 @@ public class HeaderAsserts {
 
     public HeaderAsserts assertBasicAuth(String username, String password) {
         TestUtil.assertMultiMap(headers).containsKeys("Authorization");
-        var value = headers.get("Authorization").get(0);
+        var value = headers.get("Authorization").getFirst();
         assertThat(value.getValue()).as("Missing value scope of Basic").contains("Basic ");
         String decoded = new String(Base64.getDecoder().decode(value.getValue().replace("Basic ", "")));
         assertThat(decoded).isEqualTo(username + ":" + password);
@@ -91,7 +91,7 @@ public class HeaderAsserts {
     public HeaderAsserts assertMultiPartContentType() {
         var h = headers.get("Content-Type");
         assertEquals(1, h.size(), "Expected exactly 1 Content-Type header");
-        var value = h.get(0);
+        var value = h.getFirst();
         value.assertMainValue("multipart/form-data");
         value.assertHasParam("boundary");
         value.assertParam("charset", "UTF-8");
@@ -100,7 +100,7 @@ public class HeaderAsserts {
 
     public HeaderAsserts assertHeaderWithParam(String headerKey, String headerValue, String paramKey, String paramValue) {
         TestUtil.assertMultiMap(headers).containsKeys(headerKey);
-        var value = headers.get(headerKey).get(0);
+        var value = headers.get(headerKey).getFirst();
         value.assertMainValue(headerValue);
         value.assertParam(paramKey, paramValue);
         return this;
@@ -143,7 +143,7 @@ public class HeaderAsserts {
                         this.value = part;
                     } else if (part.contains("=")) {
                         var param = paramSplitter.splitToList(part);
-                        params.put(param.get(0), param.get(1));
+                        params.put(param.getFirst(), param.get(1));
                     }
                     pos++;
                 }

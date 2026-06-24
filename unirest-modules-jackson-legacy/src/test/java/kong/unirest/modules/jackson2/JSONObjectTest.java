@@ -125,10 +125,12 @@ class JSONObjectTest {
     void nullsAreSerializedOnPretty() {
         JSONObject obj = new JSONObject("{\"key1\": \"value\", \"key2\": null}");
 
-        assertEquals("{\n" +
-                "  \"key1\" : \"value\",\n" +
-                "  \"key2\" : null\n" +
-                "}", obj.toString(3));
+        assertEquals("""
+                {
+                  "key1" : "value",
+                  "key2" : null
+                }\
+                """, obj.toString(3));
     }
 
     @Test
@@ -315,10 +317,12 @@ class JSONObjectTest {
 
         JSONObject obj = new JSONObject(str);
 
-        assertEquals("{\n" +
-                "  \"foo\" : 42,\n" +
-                "  \"bar\" : true\n" +
-                "}", obj.toString(3));
+        assertEquals("""
+                {
+                  "foo" : 42,
+                  "bar" : true
+                }\
+                """, obj.toString(3));
     }
 
     @Test
@@ -355,10 +359,12 @@ class JSONObjectTest {
 
         obj.write(sw, 3, 3);
 
-        assertEquals("{\n" +
-                "  \"foo\" : 42,\n" +
-                "  \"bar\" : true\n" +
-                "}", sw.toString());
+        assertEquals("""
+                {
+                  "foo" : 42,
+                  "bar" : true
+                }\
+                """, sw.toString());
     }
 
     @Test

@@ -71,8 +71,8 @@ public class JSONArray extends JSONElement implements Iterable<Object> {
     }
 
     private static JsonEngine.Array toJsonArray(Object thing) {
-        if(thing instanceof Collection){
-            return CoreFactory.getCore().newJsonArray((Collection)thing);
+        if(thing instanceof Collection collection){
+            return CoreFactory.getCore().newJsonArray(collection);
         }
         if (thing != null && thing.getClass().isArray()) {
             Collection pre = new ArrayList();
@@ -265,18 +265,13 @@ public class JSONArray extends JSONElement implements Iterable<Object> {
      * @throws JSONException if something goes wrong
      */
     public JSONArray put(int index, Object object) throws JSONException {
-        if (object == null) {
-            put(index, (JsonEngine.Element) null);
-        } else if (object instanceof Number) {
-            put(index, (Number) object);
-        } else if (object instanceof Boolean) {
-            put(index, (boolean) object);
-        } else if (object instanceof JSONObject) {
-            put(index, ((JSONObject) object).getElement());
-        } else if (object instanceof JSONArray) {
-            put(index, ((JSONArray) object).getElement());
-        } else {
-            put(index, String.valueOf(object));
+        switch (object) {
+            case null -> put(index, (JsonEngine.Element) null);
+            case Number number -> put(index, number);
+            case Boolean boolean1 -> put(index, boolean1);
+            case JSONObject nObject -> put(index, nObject.getElement());
+            case JSONArray array -> put(index, array.getElement());
+            default -> put(index, String.valueOf(object));
         }
         return this;
     }
@@ -382,18 +377,13 @@ public class JSONArray extends JSONElement implements Iterable<Object> {
      * @return this JSONArray
      */
     public JSONArray put(Object object) {
-        if (object == null) {
-            obj.add((JsonEngine.Element) null);
-        } else if (object instanceof Number) {
-            put((Number) object);
-        } else if (object instanceof Boolean) {
-            put((boolean) object);
-        } else if (object instanceof JSONObject) {
-            put((JSONObject) object);
-        } else if (object instanceof JSONArray) {
-            put((JSONArray) object);
-        } else {
-            put(String.valueOf(object));
+        switch (object) {
+            case null -> obj.add((JsonEngine.Element) null);
+            case Number number -> put(number);
+            case Boolean boolean1 -> put(boolean1);
+            case JSONObject nObject -> put(nObject);
+            case JSONArray array -> put(array);
+            default -> put(String.valueOf(object));
         }
         return this;
     }
@@ -847,8 +837,8 @@ public class JSONArray extends JSONElement implements Iterable<Object> {
             return true;
         } else if (o instanceof JsonEngine.Array) {
             return this.obj.equals(o);
-        } else if (o instanceof JSONArray) {
-            return this.obj.equals(((JSONArray) o).obj);
+        } else if (o instanceof JSONArray array) {
+            return this.obj.equals(array.obj);
         }
         return false;
     }

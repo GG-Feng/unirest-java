@@ -322,16 +322,16 @@ class MultipartSubscription implements Flow.Subscription {
     private void abort(boolean flowInterrupted) {
         Flow.Subscriber<ByteBuffer> previous =
                 (Flow.Subscriber<ByteBuffer>) PART_SUBSCRIBER.getAndSet(this, CANCELLED_SUBSCRIBER);
-        if (previous instanceof PartSubscriber) {
-            ((PartSubscriber) previous).abortUpstream(flowInterrupted);
+        if (previous instanceof PartSubscriber subscriber) {
+            subscriber.abortUpstream(flowInterrupted);
         }
     }
 
     private ByteBuffer pollNext() {
 
         Flow.Subscriber<ByteBuffer> subscriber = partSubscriber;
-        if (subscriber instanceof PartSubscriber) { // not cancelled & not null
-            ByteBuffer next = ((PartSubscriber) subscriber).pollNext();
+        if (subscriber instanceof PartSubscriber partSubscriber1) { // not cancelled & not null
+            ByteBuffer next = partSubscriber1.pollNext();
             if (next != PartSubscriber.END_OF_PART) {
                 return next;
             }

@@ -41,8 +41,8 @@ public class JsonPatch {
 
     public JsonPatch(String fromString){
         for (Object row : new JSONArray(fromString)) {
-            if(row instanceof JSONObject){
-                items.add(new JsonPatchItem((JSONObject)row));
+            if(row instanceof JSONObject object){
+                items.add(new JsonPatchItem(object));
             }
         }
     }

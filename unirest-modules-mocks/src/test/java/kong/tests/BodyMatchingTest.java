@@ -61,10 +61,11 @@ class BodyMatchingTest extends Base {
                 .asEmpty();
 
         assertException(() -> client.verifyAll(),
-                "Expected at least 1 invocations but got 0\n" +
-                        "POST http://basic\n" +
-                        "Body:\n" +
-                        "\tnumber=42");
+                """
+                Expected at least 1 invocations but got 0
+                POST http://basic
+                Body:
+                	number=42""");
     }
 
     @Test

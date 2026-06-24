@@ -108,20 +108,20 @@ class HeaderTest extends BddTest {
                 .header("Name", "Marco");
 
         assertEquals(1, request.getHeaders().size());
-        assertEquals("Marco", request.getHeaders().get("name").get(0));
-        assertEquals("Marco", request.getHeaders().get("NAme").get(0));
-        assertEquals("Marco", request.getHeaders().get("Name").get(0));
+        assertEquals("Marco", request.getHeaders().get("name").getFirst());
+        assertEquals("Marco", request.getHeaders().get("NAme").getFirst());
+        assertEquals("Marco", request.getHeaders().get("Name").getFirst());
 
         parse(request.asJson())
                 .assertHeader("Name", "Marco");
 
         request = Unirest.get(MockServer.GET).header("Name", "Marco").header("Name", "John");
         assertEquals(1, request.getHeaders().size());
-        assertEquals("Marco", request.getHeaders().get("name").get(0));
+        assertEquals("Marco", request.getHeaders().get("name").getFirst());
         assertEquals("John", request.getHeaders().get("name").get(1));
-        assertEquals("Marco", request.getHeaders().get("NAme").get(0));
+        assertEquals("Marco", request.getHeaders().get("NAme").getFirst());
         assertEquals("John", request.getHeaders().get("NAme").get(1));
-        assertEquals("Marco", request.getHeaders().get("Name").get(0));
+        assertEquals("Marco", request.getHeaders().get("Name").getFirst());
         assertEquals("John", request.getHeaders().get("Name").get(1));
     }
 

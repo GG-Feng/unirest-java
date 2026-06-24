@@ -98,8 +98,7 @@ class ExpectedResponseRecord implements ExpectedResponse, ResponseBuilder {
 
     @Override
     public ExpectedResponse thenReturn(Object pojo) {
-        if(pojo instanceof MockResponse){
-            var res = (MockResponse)pojo;
+        if(pojo instanceof MockResponse res){
             return thenReturn(res);
         } else {
             this.response = o -> o.writeValue(pojo);

@@ -50,7 +50,7 @@ public class WebsocketTest extends BddTest {
                 .sendText("...", false);
         Thread.sleep(50);
         assertTrue(listener.isOpen);
-        assertEquals("Darkness Rises When Silence Dies", listener.messages.get(0));
+        assertEquals("Darkness Rises When Silence Dies", listener.messages.getFirst());
 
     }
 

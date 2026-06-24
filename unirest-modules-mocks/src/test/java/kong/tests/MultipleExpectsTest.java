@@ -41,11 +41,12 @@ class MultipleExpectsTest extends Base {
         Unirest.get(path).header("monster", "oscar").asEmpty();
 
         assertException(() -> client.verifyAll(),
-                "Expected at least 1 invocations but got 0\n" +
-                        "GET http://basic\n" +
-                        "Headers:\n" +
-                        "monster: oscar\n" +
-                        "fruit: apple");
+                """
+                Expected at least 1 invocations but got 0
+                GET http://basic
+                Headers:
+                monster: oscar
+                fruit: apple""");
     }
 
     @Test
@@ -63,10 +64,11 @@ class MultipleExpectsTest extends Base {
                 .asEmpty();
 
         assertException(() -> client.verifyAll(),
-                "Expected at least 1 invocations but got 0\n" +
-                        "GET http://basic\n" +
-                        "Headers:\n" +
-                        "monster: grover");
+                """
+                Expected at least 1 invocations but got 0
+                GET http://basic
+                Headers:
+                monster: grover""");
     }
 
     @Test
@@ -87,10 +89,11 @@ class MultipleExpectsTest extends Base {
                 .asEmpty();
 
         assertException(() -> client.verifyAll(),
-                "Expected at least 1 invocations but got 0\n" +
-                        "GET http://basic\n" +
-                        "Params:\n" +
-                        "monster: grover");
+                """
+                Expected at least 1 invocations but got 0
+                GET http://basic
+                Params:
+                monster: grover""");
     }
 
     @Test

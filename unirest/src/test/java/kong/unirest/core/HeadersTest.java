@@ -43,7 +43,7 @@ class HeadersTest {
         Headers headers = new Headers();
         headers.add("Accepts","application/json");
 
-        Header h = headers.all().get(0);
+        Header h = headers.all().getFirst();
 
         assertEquals("Accepts", h.getName());
         assertEquals("application/json", h.getValue());

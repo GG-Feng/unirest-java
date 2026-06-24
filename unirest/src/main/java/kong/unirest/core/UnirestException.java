@@ -25,12 +25,13 @@
 
 package kong.unirest.core;
 
+import java.io.Serial;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
 public class UnirestException extends RuntimeException {
 
-	private static final long serialVersionUID = -3714840499934575734L;
+    @Serial private static final long serialVersionUID = -3714840499934575734L;
 
 	public UnirestException(Exception e) {
 		super(e);

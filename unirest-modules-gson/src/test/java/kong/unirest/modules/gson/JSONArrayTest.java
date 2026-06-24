@@ -325,13 +325,14 @@ class JSONArrayTest {
 
         var array  = new JSONArray(str);
 
-        assertEquals("[\n" +
-                "  33.5,\n" +
-                "  42,\n" +
-                "  \"foo\",\n" +
-                "  true,\n" +
-                "  \"apple\"\n" +
-                "]", array.toString(3));
+        assertEquals("""
+                [
+                  33.5,
+                  42,
+                  "foo",
+                  true,
+                  "apple"
+                ]""", array.toString(3));
     }
 
     @Test
@@ -383,11 +384,12 @@ class JSONArrayTest {
 
         array.write(sw, 3, 3);
 
-        assertEquals("[\n" +
-                "  1,\n" +
-                "  2,\n" +
-                "  3\n" +
-                "]", sw.toString());
+        assertEquals("""
+                [
+                  1,
+                  2,
+                  3
+                ]""", sw.toString());
     }
 
     @Test

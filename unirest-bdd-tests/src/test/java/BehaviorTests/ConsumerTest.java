@@ -35,13 +35,12 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ConsumerTest extends BddTest {
 
-    Path test = Paths.get("1.jpeg");
+    Path test = Path.of("1.jpeg");
     private int status;
     private String error;
     private boolean asyncDone = false;

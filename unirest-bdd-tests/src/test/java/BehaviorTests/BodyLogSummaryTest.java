@@ -46,9 +46,11 @@ class BodyLogSummaryTest extends BddTest {
                 .toSummary()
                 .asString();
 
-        assertEquals("GET http://somewhere/beans?fruit=apple\n" +
-                "Accept: image/raw\n" +
-                "===================================", log);
+        assertEquals("""
+                GET http://somewhere/beans?fruit=apple
+                Accept: image/raw
+                ===================================\
+                """, log);
     }
 
     @Test
@@ -61,10 +63,11 @@ class BodyLogSummaryTest extends BddTest {
                 .toSummary()
                 .asString();
 
-        assertEquals("POST http://somewhere/beans?fruit=apple\n" +
-                "Accept: image/raw\n" +
-                "===================================\n" +
-                "this is the body", log);
+        assertEquals("""
+                POST http://somewhere/beans?fruit=apple
+                Accept: image/raw
+                ===================================
+                this is the body""", log);
     }
 
     @Test
@@ -77,10 +80,12 @@ class BodyLogSummaryTest extends BddTest {
                 .toSummary()
                 .asString();
 
-        assertEquals("POST http://somewhere/beans?fruit=apple\n" +
-                "Accept: image/raw\n" +
-                "===================================\n" +
-                "{\"muppet\":\"Gonzo\"}", log);
+        assertEquals("""
+                POST http://somewhere/beans?fruit=apple
+                Accept: image/raw
+                ===================================
+                {"muppet":"Gonzo"}\
+                """, log);
     }
 
     @Test
@@ -93,10 +98,12 @@ class BodyLogSummaryTest extends BddTest {
                 .toSummary()
                 .asString();
 
-        assertEquals("POST http://somewhere/beans?fruit=apple\n" +
-                "Accept: image/raw\n" +
-                "===================================\n" +
-                "{\"bar\":\"zip\"}", log);
+        assertEquals("""
+                POST http://somewhere/beans?fruit=apple
+                Accept: image/raw
+                ===================================
+                {"bar":"zip"}\
+                """, log);
     }
 
     @Test
@@ -110,10 +117,11 @@ class BodyLogSummaryTest extends BddTest {
                 .toSummary()
                 .asString();
 
-        assertEquals("POST http://somewhere/beans?fruit=apple\n" +
-                "Accept: image/raw\n" +
-                "===================================\n" +
-                "band=Talking+Heads&album=77", log);
+        assertEquals("""
+                POST http://somewhere/beans?fruit=apple
+                Accept: image/raw
+                ===================================
+                band=Talking+Heads&album=77""", log);
     }
 
     @Test
@@ -128,10 +136,11 @@ class BodyLogSummaryTest extends BddTest {
                 .toSummary()
                 .asString();
 
-        assertEquals("POST http://somewhere/beans?fruit=apple\n" +
-                "Accept: image/raw\n" +
-                "===================================\n" +
-                "album=77&band=Talking+Heads", log);
+        assertEquals("""
+                POST http://somewhere/beans?fruit=apple
+                Accept: image/raw
+                ===================================
+                album=77&band=Talking+Heads""", log);
     }
 
     @Test
@@ -147,24 +156,26 @@ class BodyLogSummaryTest extends BddTest {
                 .asString();
 
         assertThat(body).isEqualTo(
-                "POST http://localhost:4567/raw\n" +
-                        "Accept: image/raw\n" +
-                        "Content-Type: multipart/form-data; boundary=ABC-123-BOUNDARY;charset=UTF-8\"\n" +
-                        "===================================\n" +
-                        "--ABC-123-BOUNDARY\n" +
-                        "Content-Disposition: form-data; name:\"band\"\n" +
-                        "Content-Type: application/x-www-form-urlencoded; charset=UTF-8\n" +
-                        "Talking Heads\n" +
-                        "\n" +
-                        "--ABC-123-BOUNDARY\n" +
-                        "Content-Disposition: form-data; name:\"album\"\n" +
-                        "Content-Type: application/x-www-form-urlencoded; charset=UTF-8\n" +
-                        "77\n" +
-                        "\n" +
-                        "--ABC-123-BOUNDARY\n" +
-                        "Content-Disposition: form-data; name=\"file\"; filename=\"test.txt\"\n" +
-                        "Content-Type: application/octet-stream\n" +
-                        "<BINARY DATA>\n"
+                """
+                POST http://localhost:4567/raw
+                Accept: image/raw
+                Content-Type: multipart/form-data; boundary=ABC-123-BOUNDARY;charset=UTF-8"
+                ===================================
+                --ABC-123-BOUNDARY
+                Content-Disposition: form-data; name:"band"
+                Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+                Talking Heads
+                
+                --ABC-123-BOUNDARY
+                Content-Disposition: form-data; name:"album"
+                Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+                77
+                
+                --ABC-123-BOUNDARY
+                Content-Disposition: form-data; name="file"; filename="test.txt"
+                Content-Type: application/octet-stream
+                <BINARY DATA>
+                """
         );
 
     }
@@ -180,20 +191,22 @@ class BodyLogSummaryTest extends BddTest {
                 .asString();
 
         assertThat(body).isEqualTo(
-                "POST http://localhost:4567/raw\n" +
-                        "Content-Type: multipart/form-data; boundary=ABC-123-BOUNDARY;charset=UTF-8\"\n" +
-                        "===================================\n" +
-                        "--ABC-123-BOUNDARY\n" +
-                        "Content-Disposition: form-data; name=\"file\"; filename=\"test.txt\"\n" +
-                        "Content-Type: application/octet-stream\n" +
-                        "foo: bar\n" +
-                        "<BINARY DATA>\n" +
-                        "\n" +
-                        "--ABC-123-BOUNDARY\n" +
-                        "Content-Disposition: form-data; name:\"metadata\"\n" +
-                        "Content-Type: application/x-www-form-urlencoded; charset=UTF-8\n" +
-                        "baz: qux\n" +
-                        "cheese\n"
+                """
+                POST http://localhost:4567/raw
+                Content-Type: multipart/form-data; boundary=ABC-123-BOUNDARY;charset=UTF-8"
+                ===================================
+                --ABC-123-BOUNDARY
+                Content-Disposition: form-data; name="file"; filename="test.txt"
+                Content-Type: application/octet-stream
+                foo: bar
+                <BINARY DATA>
+                
+                --ABC-123-BOUNDARY
+                Content-Disposition: form-data; name:"metadata"
+                Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+                baz: qux
+                cheese
+                """
         );
 
     }
@@ -212,24 +225,26 @@ class BodyLogSummaryTest extends BddTest {
                 .asString();
 
         assertThat(body).isEqualTo(
-                "POST http://localhost:4567/raw\n" +
-                        "Accept: image/raw\n" +
-                        "Content-Type: multipart/form-data; boundary=ABC-123-BOUNDARY;charset=UTF-8\"\n" +
-                        "===================================\n" +
-                        "--ABC-123-BOUNDARY\n" +
-                        "Content-Disposition: form-data; name:\"album\"\n" +
-                        "Content-Type: application/x-www-form-urlencoded; charset=UTF-8\n" +
-                        "77\n" +
-                        "\n" +
-                        "--ABC-123-BOUNDARY\n" +
-                        "Content-Disposition: form-data; name:\"band\"\n" +
-                        "Content-Type: application/x-www-form-urlencoded; charset=UTF-8\n" +
-                        "Talking Heads\n" +
-                        "\n" +
-                        "--ABC-123-BOUNDARY\n" +
-                        "Content-Disposition: form-data; name=\"file\"; filename=\"test.txt\"\n" +
-                        "Content-Type: application/octet-stream\n" +
-                        "<BINARY DATA>\n"
+                """
+                POST http://localhost:4567/raw
+                Accept: image/raw
+                Content-Type: multipart/form-data; boundary=ABC-123-BOUNDARY;charset=UTF-8"
+                ===================================
+                --ABC-123-BOUNDARY
+                Content-Disposition: form-data; name:"album"
+                Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+                77
+                
+                --ABC-123-BOUNDARY
+                Content-Disposition: form-data; name:"band"
+                Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+                Talking Heads
+                
+                --ABC-123-BOUNDARY
+                Content-Disposition: form-data; name="file"; filename="test.txt"
+                Content-Type: application/octet-stream
+                <BINARY DATA>
+                """
         );
 
     }

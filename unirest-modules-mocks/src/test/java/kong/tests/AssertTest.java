@@ -46,12 +46,14 @@ class AssertTest extends Base {
         exp.wasInvokedTimes(2);
 
         assertException(() -> exp.wasInvokedTimes(1),
-                "Incorrect number of invocations. Expected 1 got 2\n" +
-                        "GET http://basic");
+                """
+                Incorrect number of invocations. Expected 1 got 2
+                GET http://basic""");
 
         assertException(() -> exp.wasInvokedTimes(3),
-                "Incorrect number of invocations. Expected 3 got 2\n" +
-                        "GET http://basic");
+                """
+                Incorrect number of invocations. Expected 3 got 2
+                GET http://basic""");
     }
 
     @Test
@@ -65,8 +67,10 @@ class AssertTest extends Base {
     void noExpectation() {
         client.expect(GET, otherPath);
         assertException(() -> client.verifyAll(),
-                "Expected at least 1 invocations but got 0\n" +
-                        "GET http://other\n");
+                """
+                Expected at least 1 invocations but got 0
+                GET http://other
+                """);
     }
 
     @Test
@@ -91,10 +95,11 @@ class AssertTest extends Base {
         client.expect(GET, path).header("monster", "grover");
 
         assertException(() -> client.verifyAll(),
-                "Expected at least 1 invocations but got 0\n" +
-                        "GET http://basic\n" +
-                        "Headers:\n" +
-                        "monster: grover");
+                """
+                Expected at least 1 invocations but got 0
+                GET http://basic
+                Headers:
+                monster: grover""");
 
         Unirest.get(path).header("monster", "grover").asEmpty();
 
@@ -143,10 +148,11 @@ class AssertTest extends Base {
         Unirest.post(path).body("baz").asString();
 
         assertException(() -> client.verifyAll(),
-                "Expected at least 1 invocations but got 0\n" +
-                        "POST http://basic\n" +
-                        "Body:\n" +
-                        "\tfoo");
+                """
+                Expected at least 1 invocations but got 0
+                POST http://basic
+                Body:
+                	foo""");
     }
 
     @Test
@@ -222,10 +228,11 @@ class AssertTest extends Base {
     void assertPostWithNoBody() {
         client.expect(HttpMethod.POST, "myurl").body("test").thenReturn().withStatus(200);
         UnirestAssertion ex = assertThrows(UnirestAssertion.class, () -> client.verifyAll());
-        assertEquals("Expected at least 1 invocations but got 0\n" +
-                "POST myurl\n" +
-                "Body:\n" +
-                "\t null", ex.getMessage());
+        assertEquals("""
+                Expected at least 1 invocations but got 0
+                POST myurl
+                Body:
+                	 null""", ex.getMessage());
     }
 
     @Test

@@ -93,7 +93,7 @@ class JacksonObjectMapperTest {
         var testList = om.readValue("[{\"text\":\"foo\",\"nmbr\":42,\"another\":{\"text\":\"bar\",\"nmbr\":666,\"another\":null}}]",
                 new GenericType<List<TestMe>>(){});
 
-        var test = testList.get(0);
+        var test = testList.getFirst();
 
         assertEquals("foo", test.text);
         assertEquals(42, test.nmbr);
@@ -113,8 +113,9 @@ class JacksonObjectMapperTest {
             j.readValue("{\"something\": [1,2,3] }", TestMe.class);
             fail("Should have thrown");
         } catch (Exception e) {
-            assertEquals("tools.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized property \"something\" (class kong.unirest.modules.jackson.JacksonObjectMapperTest$TestMe), not marked as ignorable (3 known properties: \"another\", \"nmbr\", \"text\")\n" +
-                    " at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: kong.unirest.modules.jackson.JacksonObjectMapperTest$TestMe[\"something\"])", e.getMessage());
+            assertEquals("""
+                    tools.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized property "something" (class kong.unirest.modules.jackson.JacksonObjectMapperTest$TestMe), not marked as ignorable (3 known properties: "another", "nmbr", "text")
+                     at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference chain: kong.unirest.modules.jackson.JacksonObjectMapperTest$TestMe["something"])""", e.getMessage());
         }
     }
 

@@ -30,7 +30,6 @@ import java.io.InputStream;
 import java.nio.file.CopyOption;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 public class FileResponse extends BaseResponse<File> {
     private File body;
@@ -38,7 +37,7 @@ public class FileResponse extends BaseResponse<File> {
     public FileResponse(RawResponse r, String path, ProgressMonitor downloadMonitor, CopyOption... copyOptions) {
         super(r);
         try {
-            Path target = Paths.get(path);
+            Path target = Path.of(path);
             InputStream content = getContent(r, downloadMonitor, target);
             Files.copy(content, target, copyOptions);
             body = target.toFile();

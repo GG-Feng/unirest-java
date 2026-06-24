@@ -42,7 +42,7 @@ class CustomClientTest extends BddTest {
 
     @Test
     void settingACustomClient() {
-        var client = mock(Client.class);;
+        var client = mock(Client.class);
 
         var mock = mock(HttpResponse.class);
         when(client.request(any(HttpRequest.class),

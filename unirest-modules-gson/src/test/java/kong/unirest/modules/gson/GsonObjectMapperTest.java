@@ -92,7 +92,7 @@ class GsonObjectMapperTest {
         var testList = om.readValue("[{\"text\":\"foo\",\"nmbr\":42,\"another\":{\"text\":\"bar\",\"nmbr\":666,\"another\":null}}]",
                 new GenericType<List<TestMe>>(){});
 
-        var test = testList.get(0);
+        var test = testList.getFirst();
 
         assertEquals("foo", test.text);
         assertEquals(42, test.nmbr.intValue());

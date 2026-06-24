@@ -58,12 +58,12 @@ public class GsonEngine implements JsonEngine {
     }
 
     static Element toElement(JsonElement jsonElement) {
-        if (jsonElement instanceof JsonObject){
-            return new GsonObject((JsonObject) jsonElement);
-        } else if (jsonElement instanceof JsonArray) {
-            return new GsonArray((JsonArray) jsonElement);
-        } else if (jsonElement instanceof JsonPrimitive) {
-            return new GsonPrimitive((JsonPrimitive) jsonElement);
+        if (jsonElement instanceof JsonObject object){
+            return new GsonObject(object);
+        } else if (jsonElement instanceof JsonArray array) {
+            return new GsonArray(array);
+        } else if (jsonElement instanceof JsonPrimitive primitive) {
+            return new GsonPrimitive(primitive);
         }
         return new GsonNull();
     }
@@ -80,8 +80,8 @@ public class GsonEngine implements JsonEngine {
 
     @Override
     public String toPrettyJson(Element obj) {
-        if(obj instanceof Element){
-            return pretty.toJson(((Element)obj).getEngineElement());
+        if(obj instanceof Element element){
+            return pretty.toJson(element.getEngineElement());
         }
         return pretty.toJson(obj);
     }
@@ -89,8 +89,8 @@ public class GsonEngine implements JsonEngine {
 
     @Override
     public String toJson(Element obj) {
-        if(obj instanceof Element){
-            return gson.toJson(((Element)obj).getEngineElement());
+        if(obj instanceof Element element){
+            return gson.toJson(element.getEngineElement());
         }
         return gson.toJson(obj);
     }
@@ -145,19 +145,16 @@ public class GsonEngine implements JsonEngine {
     }
 
     private void add(GsonArray a, java.lang.Object o) {
-        if(o instanceof Number){
-            a.add((Number) o);
-        } else if (o instanceof String) {
-            a.add((String) o);
-        }else if (o instanceof Boolean) {
-            a.add((Boolean) o);
-        }else if(o instanceof JSONElement) {
-            a.add(((JSONElement) o).getElement());
-        } else if(o instanceof Element) {
-            a.add((Element) o);
-        } else {
-            JsonElement tree = gson.toJsonTree(o);
-            a.add(toElement(tree));
+        switch (o) {
+            case Number number -> a.add(number);
+            case String string -> a.add(string);
+            case Boolean boolean1 -> a.add(boolean1);
+            case JSONElement element1 -> a.add(element1.getElement());
+            case Element element -> a.add(element);
+            case null, default -> {
+                JsonElement tree = gson.toJsonTree(o);
+                a.add(toElement(tree));
+            }
         }
     }
 

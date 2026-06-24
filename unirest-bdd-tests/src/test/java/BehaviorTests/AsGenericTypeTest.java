@@ -110,7 +110,7 @@ class AsGenericTypeTest extends BddTest {
 
     private void assertTheFoos(List<Foo> someTees) {
         assertEquals(3, someTees.size());
-        assertEquals("foo", someTees.get(0).bar);
+        assertEquals("foo", someTees.getFirst().bar);
         assertEquals("bar", someTees.get(1).bar);
         assertEquals("baz", someTees.get(2).bar);
     }

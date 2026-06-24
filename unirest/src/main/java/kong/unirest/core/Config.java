@@ -188,8 +188,9 @@ public class Config {
         try {
             clientBuilder = JavaClient::new;
         }catch (BootstrapMethodError e){
-            throw new UnirestException("It looks like you are using an older version of Apache Http Client. \n" +
-                    "For security and performance reasons Unirest requires the most recent version. Please upgrade.", e);
+            throw new UnirestException("""
+                    It looks like you are using an older version of Apache Http Client.\s
+                    For security and performance reasons Unirest requires the most recent version. Please upgrade.""", e);
         }
     }
 
@@ -879,7 +880,7 @@ public class Config {
      * @return the configured {@link Client} instance
      */
     public Client getClient() {
-        if (!client.isPresent()) {
+        if (client.isEmpty()) {
             buildClient();
         }
         return getFinalClient();
@@ -894,7 +895,7 @@ public class Config {
     }
 
     private synchronized void buildClient() {
-        if (!client.isPresent()) {
+        if (client.isEmpty()) {
             client = Optional.of(clientBuilder.apply(this));
         }
     }
@@ -978,8 +979,9 @@ public class Config {
     private void validateClientsNotRunning() {
         if (client.isPresent()) {
             throw new UnirestConfigException(
-                    "Http Clients are already built in order to build a new config execute Unirest.config().reset() before changing settings. \n" +
-                            "This should be done rarely."
+                    """
+                    Http Clients are already built in order to build a new config execute Unirest.config().reset() before changing settings.\s
+                    This should be done rarely."""
             );
         }
     }

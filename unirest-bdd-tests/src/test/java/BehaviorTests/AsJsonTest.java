@@ -57,14 +57,16 @@ class AsJsonTest extends BddTest {
         MockServer.setStringResponse(new JSONObject().put("f", 1).put("a", Arrays.asList(2, 3, 4)).toString());
         var i = Unirest.get(MockServer.GET).asJson();
 
-        assertEquals("{\n" +
-                "  \"f\": 1,\n" +
-                "  \"a\": [\n" +
-                "    2,\n" +
-                "    3,\n" +
-                "    4\n" +
-                "  ]\n" +
-                "}", i.getBody().toPrettyString());
+        assertEquals("""
+                {
+                  "f": 1,
+                  "a": [
+                    2,
+                    3,
+                    4
+                  ]
+                }\
+                """, i.getBody().toPrettyString());
     }
 
     @Test

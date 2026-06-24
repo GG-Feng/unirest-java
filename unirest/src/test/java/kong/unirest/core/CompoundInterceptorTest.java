@@ -112,7 +112,7 @@ class CompoundInterceptorTest {
     void theDefaultInterceptorIsTheDefault() {
         CompoundInterceptor compound = new CompoundInterceptor();
         assertEquals(1, compound.size());
-        assertTrue(compound.getInterceptors().get(0) instanceof DefaultInterceptor);
+        assertTrue(compound.getInterceptors().getFirst() instanceof DefaultInterceptor);
     }
 
     @Test
@@ -127,7 +127,7 @@ class CompoundInterceptorTest {
         compound.register(t1);
         compound.register(t2);
         assertEquals(2, compound.size());
-        assertSame(t1, compound.getInterceptors().get(0));
+        assertSame(t1, compound.getInterceptors().getFirst());
         assertSame(t2, compound.getInterceptors().get(1));
     }
 

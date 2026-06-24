@@ -67,10 +67,10 @@ class HttpRequestUniBody extends BaseRequest<RequestBodyEntity> implements Reque
 
 	@Override
 	public RequestBodyEntity body(Object objectBody) {
-		if(objectBody instanceof String){
-			return body((String)objectBody);
-		} else if (objectBody instanceof JsonNode){
-			return body((JsonNode) objectBody);
+		if(objectBody instanceof String string){
+			return body(string);
+		} else if (objectBody instanceof JsonNode node){
+			return body(node);
 		} else if (objectBody instanceof JSONElement){
 			return body(objectBody.toString());
 		}

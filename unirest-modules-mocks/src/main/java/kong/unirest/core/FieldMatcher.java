@@ -26,6 +26,7 @@
 package kong.unirest.core;
 
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
@@ -57,7 +58,7 @@ public class FieldMatcher implements BodyMatcher {
         List<String> missing = new ArrayList<>();
         boolean pass = true;
         for (Map.Entry<String, String> r : formParams.entrySet()) {
-            String expectedParam = r.getKey() + "=" + URLEncoder.encode(r.getValue());
+            String expectedParam = r.getKey() + "=" + URLEncoder.encode(r.getValue(), StandardCharsets.UTF_8);
             if (body.stream().noneMatch(p -> Objects.equals(expectedParam, p))) {
                 missing.add(expectedParam);
                 pass = false;

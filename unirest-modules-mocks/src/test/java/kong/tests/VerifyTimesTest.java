@@ -84,8 +84,10 @@ public class VerifyTimesTest extends Base {
         Unirest.get(path).asEmpty();
 
         var ex = assertThrows(UnirestAssertion.class, () ->  expect.verify(Times.exactly(1)));
-        assertEquals("Expected exactly 1 invocations but got 2\n" +
-                "GET http://basic\n", ex.getMessage());
+        assertEquals("""
+                Expected exactly 1 invocations but got 2
+                GET http://basic
+                """, ex.getMessage());
     }
 
     @Test
@@ -94,8 +96,10 @@ public class VerifyTimesTest extends Base {
         Unirest.get(path).asEmpty();
 
         var ex = assertThrows(UnirestAssertion.class, () ->  expect.verify(Times.atLeast(2)));
-        assertEquals("Expected at least 2 invocations but got 1\n" +
-                "GET http://basic\n", ex.getMessage());
+        assertEquals("""
+                Expected at least 2 invocations but got 1
+                GET http://basic
+                """, ex.getMessage());
 
         Unirest.get(path).asEmpty();
 
@@ -111,8 +115,10 @@ public class VerifyTimesTest extends Base {
         Unirest.get(path).asEmpty();
 
         var ex = assertThrows(UnirestAssertion.class, () ->  expect.verify(Times.never()));
-        assertEquals("Expected exactly 0 invocations but got 1\n" +
-                "GET http://basic\n", ex.getMessage());
+        assertEquals("""
+                Expected exactly 0 invocations but got 1
+                GET http://basic
+                """, ex.getMessage());
 
         Unirest.get(path).asEmpty();
     }
@@ -129,8 +135,10 @@ public class VerifyTimesTest extends Base {
         Unirest.get(path).asEmpty();
 
         var ex = assertThrows(UnirestAssertion.class, () ->  expect.verify(Times.atMost(1)));
-        assertEquals("Expected no more than 1 invocations but got 2\n" +
-                "GET http://basic\n", ex.getMessage());
+        assertEquals("""
+                Expected no more than 1 invocations but got 2
+                GET http://basic
+                """, ex.getMessage());
 
         Unirest.get(path).asEmpty();
     }
@@ -144,7 +152,9 @@ public class VerifyTimesTest extends Base {
         Unirest.get(path).asEmpty();
 
         var ex = assertThrows(UnirestAssertion.class, () -> expect.verify());
-        assertEquals("Expected exactly 0 invocations but got 1\n" +
-                "GET http://basic\n", ex.getMessage());
+        assertEquals("""
+                Expected exactly 0 invocations but got 1
+                GET http://basic
+                """, ex.getMessage());
     }
 }

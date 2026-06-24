@@ -34,6 +34,7 @@ import kong.unirest.core.json.JSONObject;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -96,7 +97,7 @@ class UniBodyPostingTest extends BddTest {
 
     @Test
     void testPostRawBody() {
-        var sourceString = "'\"@こんにちは-test-123-" + Math.random();
+        var sourceString = "'\"@こんにちは-test-123-" + ThreadLocalRandom.current().nextDouble();
         var sentBytes = sourceString.getBytes();
 
         Unirest.post(MockServer.POST)

@@ -99,7 +99,7 @@ abstract class BaseResponse<T> implements HttpResponse<T> {
 
     @Override
     public boolean isSuccess() {
-        return getStatus() >= 200 && getStatus() < 300 && !getParsingError().isPresent();
+        return getStatus() >= 200 && getStatus() < 300 && getParsingError().isEmpty();
     }
 
     @Override
@@ -145,8 +145,8 @@ abstract class BaseResponse<T> implements HttpResponse<T> {
             return null;
         }
         try {
-            if(body instanceof byte[]){
-                return new String((byte[])body, StandardCharsets.UTF_8);
+            if(body instanceof byte[] bytes){
+                return new String(bytes, StandardCharsets.UTF_8);
             }
             return config.getObjectMapper().writeValue(body);
         } catch (Exception e) {

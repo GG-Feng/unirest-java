@@ -65,16 +65,13 @@ class JacksonArray extends JacksonElement<ArrayNode> implements JsonEngine.Array
 
     @Override
     public JsonEngine.Element put(int index, Number number) {
-        if(number instanceof Integer){
-            element.insert(index, (Integer) number);
-        } else if (number instanceof Double){
-            element.insert(index, (Double)number);
-        } else if (number instanceof BigInteger) {
-            element.insert(index, (BigInteger) number);
-        } else if (number instanceof Float){
-            element.insert(index, (Float)number);
-        } else if(number instanceof BigDecimal) {
-            element.insert(index, (BigDecimal) number);
+        switch (number) {
+            case Integer integer1 -> element.insert(index, integer1);
+            case Double double1 -> element.insert(index, double1);
+            case BigInteger integer -> element.insert(index, integer);
+            case Float float1 -> element.insert(index, float1);
+            case BigDecimal decimal -> element.insert(index, decimal);
+            case null, default -> {}
         }
         return this;
     }
@@ -111,18 +108,14 @@ class JacksonArray extends JacksonElement<ArrayNode> implements JsonEngine.Array
 
     @Override
     public void add(Number number) {
-        if(number instanceof Integer){
-            element.add((Integer) number);
-        } else if (number instanceof Double){
-            element.add((Double)number);
-        } else if (number instanceof Long){
-            element.add((Long)number);
-        } else if (number instanceof BigInteger) {
-            element.add((BigInteger) number);
-        } else if (number instanceof Float){
-            element.add((Float)number);
-        } else if(number instanceof BigDecimal) {
-            element.add((BigDecimal) number);
+        switch (number) {
+            case Integer integer1 -> element.add(integer1);
+            case Double double1 -> element.add(double1);
+            case Long long1 -> element.add(long1);
+            case BigInteger integer -> element.add(integer);
+            case Float float1 -> element.add(float1);
+            case BigDecimal decimal -> element.add(decimal);
+            case null, default -> {}
         }
     }
 

@@ -93,7 +93,7 @@ class PagedListTest {
 
         final List<String> processed = new ArrayList<>();
         list.ifFailure(e -> processed.add(e.getBody()));
-        assertNull(processed.get(0));
+        assertNull(processed.getFirst());
     }
 
     @SuppressWarnings("unchecked")

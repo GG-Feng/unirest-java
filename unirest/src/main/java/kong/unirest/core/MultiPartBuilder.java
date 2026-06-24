@@ -192,12 +192,12 @@ public class MultiPartBuilder {
      * @return a BodyPart instance configured with the builder's settings
      */
     public BodyPart<?> toBodyPart() {
-        if (fieldValue instanceof InputStream) {
-            return new InputStreamPart(partName, (InputStream) fieldValue, getMimeType(), fName, headers);
-        } else if (fieldValue instanceof File) {
-            return new FilePart((File) fieldValue, partName, getMimeType(), headers);
-        } else if (fieldValue instanceof byte[]) {
-            return new ByteArrayPart(partName, (byte[]) fieldValue, partContentType, fName, headers);
+        if (fieldValue instanceof InputStream stream) {
+            return new InputStreamPart(partName, stream, getMimeType(), fName, headers);
+        } else if (fieldValue instanceof File file) {
+            return new FilePart(file, partName, getMimeType(), headers);
+        } else if (fieldValue instanceof byte[] bytes) {
+            return new ByteArrayPart(partName, bytes, partContentType, fName, headers);
         } else {
             return new ParamPart(partName, fieldValue == null ? "" : String.valueOf(fieldValue), getMimeType(), headers);
         }

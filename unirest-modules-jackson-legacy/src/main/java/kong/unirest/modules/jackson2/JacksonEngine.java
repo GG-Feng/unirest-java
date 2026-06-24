@@ -126,19 +126,16 @@ public class JacksonEngine implements JsonEngine {
     }
 
     private void add(JacksonArray a, java.lang.Object o) {
-        if(o instanceof Number){
-            a.add((Number) o);
-        } else if (o instanceof String) {
-            a.add((String) o);
-        }else if (o instanceof Boolean) {
-            a.add((Boolean) o);
-        }else if(o instanceof JSONElement) {
-            a.add(((JSONElement) o).getElement());
-        } else if(o instanceof Element) {
-            a.add((Element) o);
-        } else {
-            JsonNode tree = om.convertValue(o, JsonNode.class);
-            a.add(JacksonElement.wrap(tree));
+        switch (o) {
+            case Number number -> a.add(number);
+            case String string -> a.add(string);
+            case Boolean boolean1 -> a.add(boolean1);
+            case JSONElement element1 -> a.add(element1.getElement());
+            case Element element -> a.add(element);
+            case null, default -> {
+                JsonNode tree = om.convertValue(o, JsonNode.class);
+                a.add(JacksonElement.wrap(tree));
+            }
         }
     }
 
@@ -167,16 +164,16 @@ public class JacksonEngine implements JsonEngine {
 
     @Override
     public Primitive newJsonPrimitive(Number number) {
-        if(number instanceof Integer) {
-            return convert((Integer) number, IntNode::new);
-        }else if (number instanceof Long){
-            return convert((Long)number, LongNode::new);
-        } else if (number instanceof Double){
-            return convert((Double)number, DoubleNode::new);
-        } else if (number instanceof BigInteger) {
-            return convert((BigInteger)number, BigIntegerNode::new);
-        } else if (number instanceof Float){
-            return convert((Float)number, FloatNode::new);
+        if(number instanceof Integer integer1) {
+            return convert(integer1, IntNode::new);
+        }else if (number instanceof Long long1){
+            return convert(long1, LongNode::new);
+        } else if (number instanceof Double double1){
+            return convert(double1, DoubleNode::new);
+        } else if (number instanceof BigInteger integer) {
+            return convert(integer, BigIntegerNode::new);
+        } else if (number instanceof Float float1){
+            return convert(float1, FloatNode::new);
         }
         return new JacksonPrimitive(NullNode.getInstance());
     }

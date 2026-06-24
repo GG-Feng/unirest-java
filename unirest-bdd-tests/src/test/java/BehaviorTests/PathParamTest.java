@@ -33,6 +33,7 @@ import kong.unirest.core.UnirestException;
 import org.junit.jupiter.api.Test;
 
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -54,7 +55,7 @@ class PathParamTest extends BddTest {
 
     @Test
     void specialCharactersInTheDirectoryPath() {
-        Unirest.get(MockServer.GET + "/" + URLEncoder.encode("[brackets]") + "/passed")
+        Unirest.get(MockServer.GET + "/" + URLEncoder.encode("[brackets]", StandardCharsets.UTF_8) + "/passed")
                 .asObject(RequestCapture.class)
                 .getBody()
                 .assertUrl("http://localhost:4567/get/%5Bbrackets%5D/passed");

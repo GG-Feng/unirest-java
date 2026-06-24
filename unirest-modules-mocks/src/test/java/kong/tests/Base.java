@@ -37,8 +37,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public class Base {
     protected MockClient client;
-    protected String path = "http://basic";;
-    protected String otherPath = "http://other";;
+    protected String path = "http://basic";
+    protected String otherPath = "http://other";
 
     @BeforeEach
     public void setUp() {

@@ -27,7 +27,7 @@ package kong.unirest.core;
 
 import java.nio.charset.StandardCharsets;
 
-public abstract class BodyPart<T> implements Comparable { ;
+public abstract class BodyPart<T> implements Comparable {
     private final String name;
     private final T value;
     private final String contentType;
@@ -74,8 +74,8 @@ public abstract class BodyPart<T> implements Comparable { ;
 
     @Override
     public int compareTo(Object o) {
-        if(o instanceof BodyPart){
-            return getName().compareTo(((BodyPart)o).getName());
+        if(o instanceof BodyPart part){
+            return getName().compareTo(part.getName());
         }
         return 0;
     }

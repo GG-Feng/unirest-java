@@ -27,20 +27,20 @@ package kong.unirest.core;
 
 class RequestFactory {
     public static <R extends BaseRequest> R copy(HttpRequest baseRequest) {
-        if(baseRequest instanceof HttpRequestNoBody){
-            return (R) new HttpRequestNoBody((HttpRequestNoBody)baseRequest);
+        if(baseRequest instanceof HttpRequestNoBody body){
+            return (R) new HttpRequestNoBody(body);
         }
-        if(baseRequest instanceof HttpRequestBody){
-            return (R) new HttpRequestBody((HttpRequestBody)baseRequest);
+        if(baseRequest instanceof HttpRequestBody body1){
+            return (R) new HttpRequestBody(body1);
         }
-        if(baseRequest instanceof HttpRequestUniBody){
-            return (R) new HttpRequestUniBody((HttpRequestUniBody)baseRequest);
+        if(baseRequest instanceof HttpRequestUniBody body2){
+            return (R) new HttpRequestUniBody(body2);
         }
-        if(baseRequest instanceof HttpRequestMultiPart) {
-            return (R) new HttpRequestMultiPart((HttpRequestMultiPart)baseRequest);
+        if(baseRequest instanceof HttpRequestMultiPart part) {
+            return (R) new HttpRequestMultiPart(part);
         }
-        if(baseRequest instanceof HttpRequestJsonPatch) {
-            return (R)new HttpRequestJsonPatch((HttpRequestJsonPatch)baseRequest);
+        if(baseRequest instanceof HttpRequestJsonPatch patch) {
+            return (R)new HttpRequestJsonPatch(patch);
         }
 
         throw new UnirestException("Cannot find matching type: " + baseRequest.getClass());

@@ -129,7 +129,7 @@ class MetricsTest extends BddTest {
 
         assertThatThrownBy(() -> Unirest.get(GET).asEmpty());
 
-        assertEquals("Something horrible happened", metric.routes.get(GET).get(0).e.getMessage());
+        assertEquals("Something horrible happened", metric.routes.get(GET).getFirst().e.getMessage());
     }
 
     @Test @Disabled
@@ -143,7 +143,7 @@ class MetricsTest extends BddTest {
 
         }
 
-        assertEquals("Connection refused", metric.routes.get("http://localhost:0000").get(0).e.getMessage());
+        assertEquals("Connection refused", metric.routes.get("http://localhost:0000").getFirst().e.getMessage());
         assertEquals(1, metric.routes.get("http://localhost:0000").size());
     }
 

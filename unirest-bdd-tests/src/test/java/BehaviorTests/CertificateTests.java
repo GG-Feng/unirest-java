@@ -40,6 +40,7 @@ import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.URI;
 import java.net.URL;
 import java.security.KeyStore;
 import java.security.SecureRandom;
@@ -74,7 +75,6 @@ class CertificateTests extends BddTest {
                 .asString()
                 .ifFailure(r -> fail(r.getStatus() + " request failed " + r.getBody()))
                 .ifSuccess(r -> System.out.println(" woot "));
-        ;
     }
 
     @Test
@@ -261,7 +261,7 @@ class CertificateTests extends BddTest {
         HttpsURLConnection.setDefaultHostnameVerifier((hostname, session) -> true);
 
         // Open connection
-        URL url = new URL("https://self-signed.badssl.com/");
+        URL url = URI.create("https://self-signed.badssl.com/").toURL();
         HttpsURLConnection con = (HttpsURLConnection) url.openConnection();
         con.setRequestMethod("GET");
 
